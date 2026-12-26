@@ -1,5 +1,6 @@
 "use client";
 
+import { findArtist, roster } from "@/lib/artist-roster"
 import { useState, useEffect } from "react";import Link from "next/link";import {   ArrowLeft,   Calendar,   MapPin,   Link as LinkIcon,   Save,   Plus,   Trash,   ImagePlus,  Upload} from "lucide-react";import { Button } from "@/components/ui/button";import { Input } from "@/components/ui/input";import { Label } from "@/components/ui/label";import { Textarea } from "@/components/ui/textarea";import {   Select,   SelectContent,   SelectItem,   SelectTrigger,   SelectValue } from "@/components/ui/select";import { useToast } from "@/components/ui/use-toast";import { withCsrfHeaders } from "@/lib/fetch-with-csrf";import { FileUploader } from "@/components/ui/file-uploader";import { BUCKET_EVENTS } from "@/lib/supabase/storage";
 
 interface Event {
@@ -483,9 +484,9 @@ export default function AdminEventsPage() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="none">None</SelectItem>
-                  <SelectItem value="caiiro">Caiiro</SelectItem>
-                  <SelectItem value="dacapo">Da Capo</SelectItem>
-                  <SelectItem value="enoonapa">Enoo Napa</SelectItem>
+                  {roster.map(artist => (
+                    <SelectItem key={artist.id} value={artist.id}>{artist.name}</SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
@@ -576,11 +577,9 @@ export default function AdminEventsPage() {
                       <span>{event.location}</span>
                     </div>
                     
-                    {event.artistId && (
+                    {event.artistId && findArtist(event.artistId) && (
                       <div className="mb-3 text-white/70 text-sm">
-                        Artist: {event.artistId === "caiiro" ? "Caiiro" : 
-                                event.artistId === "dacapo" ? "Da Capo" : 
-                                event.artistId === "enoonapa" ? "Enoo Napa" : event.artistId}
+                        Artist: {findArtist(event.artistId)?.name}
                       </div>
                     )}
                     

@@ -54,15 +54,6 @@
     "psnr": 42.5
   },
   {
-    "source": "da-capo-X.svg",
-    "output": "public\\images\\artists\\da-capo-X.webp",
-    "before": 26040455,
-    "after": 153846,
-    "width": 1199,
-    "height": 1600,
-    "psnr": 36.9
-  },
-  {
     "source": "djdjeff_1.svg",
     "output": "public\\images\\artists\\djdjeff_1.webp",
     "before": 12232640,

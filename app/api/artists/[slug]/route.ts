@@ -1,10 +1,12 @@
+import { findArtist } from "@/lib/artist-roster"
 import { NextResponse } from "next/server"
 import { createServerClient } from "@/lib/supabase/server"
 import { requireAdmin } from "@/lib/auth"
 
 export async function GET(request: Request, { params }: { params: Promise<{ slug: string }> }) {
-  const supabase = await createServerClient()
   const { slug } = await params
+  if (!findArtist(slug)) return NextResponse.json({ error: "Artist not found" }, { status: 404 })
+  const supabase = await createServerClient()
 
   const { data, error } = await supabase.from("artists").select("*").eq("slug", slug).single()
 

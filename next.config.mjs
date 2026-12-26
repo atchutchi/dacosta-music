@@ -5,6 +5,15 @@ const nextConfig = {
     optimizePackageImports: ['lucide-react', 'framer-motion'],
   },
 
+  async redirects() {
+    return [
+      { source: '/artists/dacapo', destination: '/artists', permanent: true },
+      { source: '/b3b', destination: '/artists', permanent: true },
+      { source: '/blog/b3b-concept-launches-in-london', destination: '/blog', permanent: true },
+      { source: '/blog/da-capo-european-tour-announced', destination: '/blog', permanent: true },
+    ]
+  },
+
   // Server external packages
   serverExternalPackages: ['sharp'],
 

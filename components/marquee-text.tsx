@@ -1,8 +1,8 @@
+import { roster } from "@/lib/artist-roster"
+
 export default function MarqueeText() {
   const marqueeItems = [
-    "Caiiro",
-    "Da Capo", 
-    "Enoo Napa",
+    ...roster.map(artist => artist.name),
     "Artist Management",
     "Talent Management",
     "Creative Agency",

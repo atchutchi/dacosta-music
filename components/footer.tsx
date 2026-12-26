@@ -1,5 +1,6 @@
 'use client'
 
+import { roster } from "@/lib/artist-roster"
 import Link from "next/link"
 import Image from "next/image"
 import { Instagram, Facebook, Youtube } from "lucide-react"
@@ -127,31 +128,13 @@ export default function Footer() {
           <div>
             <h3 className="text-lg font-semibold mb-4">Artists</h3>
             <ul className="space-y-3">
-              <li>
-                <Link href="/artists/caiiro" className="text-white/70 hover:text-white">
-                  Caiiro
-                </Link>
-              </li>
-              <li>
-                <Link href="/artists/dacapo" className="text-white/70 hover:text-white">
-                  Da Capo
-                </Link>
-              </li>
-              <li>
-                <Link href="/artists/enoonapa" className="text-white/70 hover:text-white">
-                  Enoo Napa
-                </Link>
-              </li>
-              <li>
-                <Link href="/artists/djeff" className="text-white/70 hover:text-white">
-                  DJEFF
-                </Link>
-              </li>
-              <li>
-                <Link href="/artists/breyth" className="text-white/70 hover:text-white">
-                  BREYTH
-                </Link>
-              </li>
+              {roster.map(artist => (
+                <li key={artist.id}>
+                  <Link href={`/artists/${artist.id}`} className="text-white/70 hover:text-white">
+                    {artist.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

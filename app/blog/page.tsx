@@ -19,19 +19,6 @@ interface BlogPost {
 export default function BlogPage() {
   const blogPosts: BlogPost[] = [
     {
-      id: "post1",
-      title: "B3B Concept Launches in London",
-      excerpt:
-        "Our innovative B3B concept made its debut at a sold-out London venue, featuring three of our top artists in a groundbreaking back-to-back set.",
-      content:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod, nisl vel ultricies lacinia, nisl nisl aliquam nisl, eu aliquam nisl nisl eu nisl. Sed euismod, nisl vel ultricies lacinia, nisl nisl aliquam nisl, eu aliquam nisl nisl eu nisl.",
-      date: "April 15, 2023",
-      author: "Da Costa Team",
-      image: "/images/crowd-lights.webp",
-      category: "Events",
-      slug: "b3b-concept-launches-in-london",
-    },
-    {
       id: "post2",
       title: "Caiiro's New EP Tops Charts",
       excerpt:
@@ -56,19 +43,6 @@ export default function BlogPage() {
       image: "/images/crowd-pattern.webp",
       category: "Features",
       slug: "electronic-music-global-movement",
-    },
-    {
-      id: "post4",
-      title: "Da Capo's European Tour Announced",
-      excerpt:
-        "Da Capo announces dates for his highly anticipated European tour, spanning 10 cities across the continent.",
-      content:
-        "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod, nisl vel ultricies lacinia, nisl nisl aliquam nisl, eu aliquam nisl nisl eu nisl. Sed euismod, nisl vel ultricies lacinia, nisl nisl aliquam nisl, eu aliquam nisl nisl eu nisl.",
-      date: "January 28, 2023",
-      author: "Tour Manager",
-      image: "/images/dj-white-shirt.webp",
-      category: "Tours",
-      slug: "da-capo-european-tour-announced",
     },
     {
       id: "post5",

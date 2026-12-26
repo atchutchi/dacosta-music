@@ -28,12 +28,11 @@ Da Costa Music is a creative agency and talent management company representing a
 
 ## Artist Roster
 
-The agency currently represents **5 artists**:
+The agency currently represents **4 artists**:
 
 | Artist | Genres | Highlights |
 |--------|--------|------------|
 | **Caiiro** | Afro House, Deep Tech, Afro Tech | 90M+ streams, performed in 30+ countries |
-| **Da Capo** | Afro House, Deep House, Electronic | 85M+ streams, platinum-certified singles |
 | **Enoo Napa** | Afro Tech, Tribal House, Progressive | Featured at Hï Ibiza, Circoloco, Scorpios Mykonos |
 | **DJEFF** | Afro House, Electronic, House | Founder of Kazukuta Records, performed at Tomorrowland & Hï Ibiza |
 | **BREYTH** | Afro House, Electronic, Deep House | 27M+ streams, creator of the 'Atmosphere' concept |
@@ -42,9 +41,8 @@ The agency currently represents **5 artists**:
 
 ### Public Pages
 
-- **Home** — Hero video, about section, artist roster grid (5 columns on desktop), music player, contact form
+- **Home** — Hero video, about section, artist roster grid (4 columns on desktop), music player, contact form
 - **Artists** — Listing page with responsive grid + individual profile pages with full bio, gallery, stats, social links and live sets
-- **B3B Concept** — Dedicated page for the Back-to-Back-to-Back performance format
 - **Blog** — Full blog system with categories and rich formatting
 - **Events** — Interactive calendar, show listings, ticket links
 - **Services** — Turnkey Service, Worldwide Booking, Travel & Logistics, Artist Management, Branding, Finance & Admin
@@ -83,7 +81,6 @@ dacosta-music/
 │   ├── admin/              # Admin dashboard (protected)
 │   ├── api/                # API routes (artists, checkout, orders, webhooks, etc.)
 │   ├── artists/            # Artist listing + [slug] profile pages
-│   ├── b3b/                # B3B concept page
 │   ├── blog/               # Blog listing + [slug] post pages
 │   ├── events/             # Events listing + [id] detail pages
 │   ├── shop/               # E-commerce (products, cart, checkout, orders)

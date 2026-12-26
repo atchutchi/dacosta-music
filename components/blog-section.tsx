@@ -14,15 +14,6 @@ interface BlogPost {
 export default function BlogSection() {
   const blogPosts: BlogPost[] = [
     {
-      id: "post1",
-      title: "B3B Concept Launches in London",
-      excerpt:
-        "Our innovative B3B concept made its debut at a sold-out London venue, featuring three of our top artists in a groundbreaking back-to-back set.",
-      date: "April 15, 2023",
-      image: "/images/crowd-lights.webp",
-      category: "Events",
-    },
-    {
       id: "post2",
       title: "Caiiro's New EP Tops Charts",
       excerpt:

@@ -21,8 +21,8 @@ export default function AboutSection() {
             <div className="space-y-4">
               <div className="overflow-hidden rounded-lg h-64 relative">
                 <Image 
-                  src="/images/dj-closeup.webp" 
-                  alt="DJ Performance" 
+                  src="/images/dj-performance-1.webp"
+                  alt="Caiiro performing live"
                   fill
                   sizes="(max-width: 768px) 50vw, 25vw"
                   className="object-cover"

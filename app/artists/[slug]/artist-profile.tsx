@@ -137,64 +137,6 @@ export default function ArtistPage() {
           ],
         },
         {
-          id: "dacapo",
-          name: "Da Capo",
-          logo: "/images/logo-branco-da-capo.webp",
-          image: "/images/dj-white-shirt.webp",
-          secondaryImage: "/images/da-capo-photo-profile.webp",
-          bio: "A visionary in Afro House and Deep Tech, known for rich, layered productions.",
-          longBio:
-            "Da Capo, born Nicodimas Mogashoa, is a self-taught South African DJ and producer renowned for his innovative approach to music. His stage name, 'Da Capo,' signifies a commitment to constant evolution.\n\nHaving signed with DNH Records at 20, Da Capo quickly made his mark in the Afro House scene. His 2014 debut album featured collaborations with notable vocalists. Joining Soulistic Music in 2015, he released the acclaimed 'Touched' EP in 2016.\n\nIn 2017, the highly anticipated 'Indigo Child Part I' album showcased his versatile sound, garnering over 38 million streams. Platinum-certified singles like 'Africa' and 'Kelaya' solidified his global impact. In 2020, Da Capo founded Genesys Entity, releasing hits like 'Yehla Moja.'\n\nHis international presence is evident in performances at iconic venues like OUTPUT in New York and Hï Ibiza in Ibiza. Da Capo's unwavering commitment to musical excellence continues to redefine the global house music landscape.",
-          genres: ["Afro House", "Deep House", "Electronic"],
-          stats: {
-            streams: "85M",
-            views: "14M",
-            followers: {
-              instagram: "250K",
-              facebook: "663K",
-            },
-          },
-          discography: {
-            albums: [
-              { title: "Da Capo", year: "2014" },
-              { title: "Indigo Child Part I", year: "2017" },
-              { title: "Genesys", year: "2020" },
-              { title: "Return To The Beginning", year: "2021" },
-              { title: "Bakone", year: "2023" },
-            ],
-            eps: [{ title: "Kunye EP6 Da Capo", year: "2023" }],
-            tracks: [
-              { title: "Afrika", featuring: "Tshepo King" },
-              { title: "Umbovukazi" },
-              { title: "Mama (Da Capo's Touch)" },
-              { title: "Secret ID", featuring: "Moojo" },
-            ],
-          },
-          liveSets: [{ title: "Kunye EP6 Da Capo", url: "https://youtu.be/j8w9SSlSk3I" }],
-          socials: {
-            instagram: "https://www.instagram.com/dacaposa/",
-            twitter: "https://x.com/DacapoSA",
-            website: "https://dacapo.com",
-            facebook: "https://www.facebook.com/DaCapoSA",
-            spotify: "https://open.spotify.com/intl-pt/artist/4YuviELTmYBvDR66ThrMy9?si=_bnI4mQKSuiOBBau8elOjQ",
-            soundcloud: "https://soundcloud.com/da-capo",
-            youtube: "https://www.youtube.com/@dacapo9380"
-          },
-          tracks: [
-            { id: "track6", title: "Afrika ft. Tshepo King", duration: "7:15" },
-            { id: "track7", title: "Umbovukazi", duration: "8:10" },
-            { id: "track8", title: "Mama (Da Capo's Touch)", duration: "8:20" },
-            { id: "track9", title: "Secret ID ft. Moojo", duration: "7:05" },
-            { id: "track10", title: "Indigo Child", duration: "6:18" },
-          ],
-          gallery: [
-            "/images/Da-Capo-IX.webp",
-            "/images/dj-white-shirt.webp",
-            "/images/da-capo-photo-profile.webp",
-            "/images/dj-closeup.webp",
-          ],
-        },
-        {
           id: "enoonapa",
           name: "Enoo Napa",
           logo: "/images/enoo_napa_logotipo.svg",

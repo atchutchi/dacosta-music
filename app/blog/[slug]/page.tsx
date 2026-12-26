@@ -38,32 +38,6 @@ export default function BlogPostPage() {
     const fetchPost = () => {
       const blogPosts: BlogPost[] = [
         {
-          id: "post1",
-          title: "B3B Concept Launches in London",
-          excerpt:
-            "Our innovative B3B concept made its debut at a sold-out London venue, featuring three of our top artists in a groundbreaking back-to-back set.",
-          content: `
-            <p>The electronic music scene in London witnessed a groundbreaking event last weekend as Da Costa Music's innovative B3B concept made its official debut at a sold-out venue in the heart of the city.</p>
-            
-            <p>The concept, which brings together three of our top artists—Caiiro, Da Capo, and Enoo Napa—in a seamless back-to-back performance, has been in development for months. The result was nothing short of spectacular, with the three artists delivering a six-hour journey through the diverse landscape of African electronic music.</p>
-            
-            <p>"We wanted to create something that goes beyond the typical b2b format," explains the creative director behind the concept. "The B3B experience is carefully curated, with each artist bringing their unique sound while maintaining a cohesive narrative throughout the night."</p>
-            
-            <p>The visual elements of the show were equally impressive, featuring custom-designed visuals that drew inspiration from African art and symbolism, projected onto a state-of-the-art LED setup that transformed the venue into an immersive experience.</p>
-            
-            <p>Attendees were treated to exclusive unreleased tracks, special edits, and surprising collaborations between the three artists. The energy in the room was electric, with the crowd responding enthusiastically to the seamless transitions and musical journey.</p>
-            
-            <p>"This is just the beginning," says Da Costa Music's founder. "We're planning to take the B3B concept on tour, bringing this unique experience to major cities around the world. The response has been overwhelming, and we're excited about the future of this project."</p>
-            
-            <p>Following the success of the London debut, dates for the B3B world tour will be announced in the coming weeks. Stay tuned for more information and make sure to secure your tickets early, as the London event sold out within hours of tickets going on sale.</p>
-          `,
-          date: "April 15, 2023",
-          author: "Da Costa Team",
-          image: "/images/crowd-lights.png",
-          category: "Events",
-          slug: "b3b-concept-launches-in-london",
-        },
-        {
           id: "post2",
           title: "Caiiro's New EP Tops Charts",
           excerpt:
@@ -118,19 +92,6 @@ export default function BlogPostPage() {
           image: "/images/crowd-pattern.png",
           category: "Features",
           slug: "african-electronic-music-global-movement",
-        },
-        {
-          id: "post4",
-          title: "Da Capo's European Tour Announced",
-          excerpt:
-            "Da Capo announces dates for his highly anticipated European tour, spanning 10 cities across the continent.",
-          content:
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod, nisl vel ultricies lacinia, nisl nisl aliquam nisl, eu aliquam nisl nisl eu nisl. Sed euismod, nisl vel ultricies lacinia, nisl nisl aliquam nisl, eu aliquam nisl nisl eu nisl.",
-          date: "January 28, 2023",
-          author: "Tour Manager",
-          image: "/images/dj-white-shirt.png",
-          category: "Tours",
-          slug: "da-capo-european-tour-announced",
         },
         {
           id: "post5",

@@ -33,7 +33,6 @@ Allow: /events/
 Allow: /blog/
 Allow: /shop/
 Allow: /services/
-Allow: /b3b/
 
 # Sitemap
 Sitemap: https://www.dacosta-music.com/sitemap.xml

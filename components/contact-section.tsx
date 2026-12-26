@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { motion } from "framer-motion"
 import { useSearchParams } from 'next/navigation'
-import { getContactContext } from '@/lib/contact-context'
+import { BOOKING_OPTIONS, getContactContext } from '@/lib/contact-context'
 import emailjs from '@emailjs/browser'
 import { logger } from '@/lib/logger'
 
@@ -407,7 +407,7 @@ export default function ContactSection() {
                       Select Artist(s)
                     </label>
                     <div className="space-y-2 bg-white/5 border border-white/10 rounded-md p-4">
-                      {["B3B", "B2B", "Caiiro", "Da Capo", "Enoo Napa", "DJEFF", "BREYTH"].map((artist) => (
+                      {Object.values(BOOKING_OPTIONS).map((artist) => (
                         <label key={artist} className="flex items-center space-x-2 cursor-pointer">
                           <input
                             type="checkbox"

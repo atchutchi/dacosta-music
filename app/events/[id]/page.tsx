@@ -1,5 +1,6 @@
 "use client"
 
+import { findArtist } from "@/lib/artist-roster"
 import { useState, useEffect } from "react"
 import { notFound } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -94,6 +95,9 @@ export default function EventPage() {
       </div>
     )
   }
+
+  const linkedArtists = event.event_artists?.filter(({ artists }) => artists && findArtist(artists.slug)) ?? []
+  const localArtist = event.artistId && !event.event_artists ? findArtist(event.artistId) : undefined
 
   // Format date if it exists in either format
   let formattedDate = event.date || ''
@@ -196,12 +200,12 @@ export default function EventPage() {
         </div>
 
         {/* Artists Section - only show if event has event_artists */}
-        {event.event_artists && event.event_artists.length > 0 && (
+        {linkedArtists.length > 0 && (
           <div className="mt-12">
             <h2 className="mb-6 text-2xl font-bold">Artists</h2>
 
             <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-              {event.event_artists.map(({ artists }) => (
+              {linkedArtists.map(({ artists }) => (
                 <Link
                   key={artists.id}
                   href={`/artists/${artists.slug}`}
@@ -239,19 +243,17 @@ export default function EventPage() {
         )}
         
         {/* Artist section - for localStorage events with artistId */}
-        {event.artistId && !event.event_artists && (
+        {localArtist && (
           <div className="mt-12">
             <h2 className="mb-6 text-2xl font-bold">Artist</h2>
             
             <Link 
-              href={`/artists/${event.artistId}`}
+              href={`/artists/${localArtist.id}`}
               className="inline-block overflow-hidden rounded-lg border border-white/10 transition-all hover:bg-white/5"
             >
               <div className="p-4">
                 <h3 className="font-medium">
-                  {event.artistId === "caiiro" ? "Caiiro" : 
-                   event.artistId === "dacapo" ? "Da Capo" : 
-                   event.artistId === "enoonapa" ? "Enoo Napa" : event.artistId}
+                  {localArtist.name}
                 </h3>
               </div>
             </Link>
