@@ -10,7 +10,7 @@ async (page) => {
   await page.evaluate(async()=>{await Promise.all((await navigator.serviceWorker.getRegistrations()).map(r=>r.unregister()));await Promise.all((await caches.keys()).map(k=>caches.delete(k)))})
   await page.route('https://connect.facebook.net/**',r=>r.fulfill({contentType:'application/javascript',body:''}))
   await page.route('https://www.facebook.com/**',r=>r.abort())
-  await page.route('**/api.emailjs.com/**',r=>r.abort())
+  await page.route('**/api/contact',r=>r.abort())
   await page.route('**/api/products*',route=>{
     const slug=new URL(route.request().url()).searchParams.get('slug')
     return route.fulfill({json:{products:slug?products.filter(p=>p.slug===slug):products,pagination:{page:1,pages:1,total:2,limit:12}}})
