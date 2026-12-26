@@ -55,19 +55,10 @@
 
 .copy { grid-area: 2 / 1; }
 .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   text-transform: uppercase;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: .22em;
-}
-.eyebrow::before {
-  content: "";
-  width: 32px;
-  height: 2px;
-  background: #ff923f;
 }
 .copy h2 {
   font-size: clamp(66px, 7.25vw, 112px);
@@ -190,8 +181,7 @@
   .layout, .loading { width: min(92%, 550px); min-height: 510px; padding: 40px 0; }
   .layout { display: flex; flex-direction: column; gap: 24px; }
   .copy { text-align: center; }
-  .eyebrow { font-size: 10px; justify-content: center; }
-  .eyebrow::after { content: ""; height: 2px; width: 32px; background: #ff923f; }
+  .eyebrow { font-size: 10px; }
   .copy h2 { margin: 14px 0 10px; font-size: min(11.25vw, 67px); }
   .copy h2 span { display: inline; }
   .products { width: 100%; gap: 16px; }
