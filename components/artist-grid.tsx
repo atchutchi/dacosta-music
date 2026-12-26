@@ -6,8 +6,8 @@ import { roster } from "@/lib/artist-roster"
 export default function ArtistGrid({ showBio = false }: { showBio?: boolean }) {
   return (
     <ul className={`grid gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4 ${showBio ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2"}`}>
-      {roster.map(artist => (
-        <li key={artist.id}>
+      {roster.map((artist, index) => (
+        <li key={artist.id} data-stagger={index}>
           <Link
             href={`/artists/${artist.id}`}
             aria-label={`View profile: ${artist.name}`}

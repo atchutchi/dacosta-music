@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowLeft, Save, Database, Image, Mail, ExternalLink, Check, AlertCircle } from "lucide-react";
+import { ArrowLeft, Save, Database, Image, ExternalLink, Check, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -41,15 +41,6 @@ export default function AdminSettingsPage() {
   
   const [creatingBucket, setCreatingBucket] = useState<string | null>(null);
   
-  const [emailSettings, setEmailSettings] = useState({
-    serviceId: '',
-    templateId: '',
-    publicKey: '',
-    enabled: true
-  });
-  
-  const [loading, setLoading] = useState(false);
-  
   // Simulação de carregamento das configurações
   useEffect(() => {
     // Em um caso real, carregaríamos do banco de dados ou do localStorage
@@ -67,50 +58,10 @@ export default function AdminSettingsPage() {
         storageUsed: '128 MB',
       });
       
-      // Carregar configurações de email do localStorage ou .env
-      setEmailSettings({
-        serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || '',
-        templateId: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || '',
-        publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || '',
-        enabled: true
-      });
     };
     
     loadSettings();
   }, []);
-  
-  const handleEmailSettingsSave = async () => {
-    setLoading(true);
-    
-    // Simulação de salvamento
-    try {
-      // Em um caso real, salvaria no banco de dados ou API
-      // Aqui apenas simulamos um atraso
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      toast({
-        title: "Settings saved",
-        description: "Email configuration has been updated successfully"
-      });
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: "Failed to save settings. Please try again.",
-        variant: "destructive"
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
-  
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setEmailSettings(prev => ({ ...prev, [name]: value }));
-  };
-  
-  const handleSwitchChange = (checked: boolean) => {
-    setEmailSettings(prev => ({ ...prev, enabled: checked }));
-  };
   
   const handleSupabaseTest = async () => {
     toast({
@@ -349,114 +300,17 @@ export default function AdminSettingsPage() {
           </TabsContent>
           
           <TabsContent value="email">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card className="col-span-1 md:col-span-2 bg-black border-white/10">
-                <CardHeader>
-                  <CardTitle className="flex items-center">
-                    <Mail className="mr-2 h-5 w-5" />
-                    Email Configuration
-                  </CardTitle>
-                  <CardDescription>
-                    Configure EmailJS for contact form
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-6">
-                    <div className="flex items-center justify-between">
-                      <div className="space-y-0.5">
-                        <Label htmlFor="email-enabled">Enable Email Service</Label>
-                        <p className="text-sm text-white/60">Turn on to allow visitors to contact you</p>
-                      </div>
-                      <Switch 
-                        id="email-enabled" 
-                        checked={emailSettings.enabled}
-                        onCheckedChange={handleSwitchChange}
-                      />
-                    </div>
-                    
-                    <div className="space-y-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="serviceId">EmailJS Service ID</Label>
-                        <Input
-                          id="serviceId"
-                          name="serviceId"
-                          value={emailSettings.serviceId}
-                          onChange={handleInputChange}
-                          placeholder="service_xxxxxxx"
-                          disabled={!emailSettings.enabled}
-                        />
-                      </div>
-                      
-                      <div className="space-y-2">
-                        <Label htmlFor="templateId">EmailJS Template ID</Label>
-                        <Input
-                          id="templateId"
-                          name="templateId"
-                          value={emailSettings.templateId}
-                          onChange={handleInputChange}
-                          placeholder="template_xxxxxxx"
-                          disabled={!emailSettings.enabled}
-                        />
-                      </div>
-                      
-                      <div className="space-y-2">
-                        <Label htmlFor="publicKey">EmailJS Public Key</Label>
-                        <Input
-                          id="publicKey"
-                          name="publicKey"
-                          value={emailSettings.publicKey}
-                          onChange={handleInputChange}
-                          placeholder="xxxxxxxxxxxxx"
-                          type="password"
-                          disabled={!emailSettings.enabled}
-                        />
-                      </div>
-                    </div>
-                    
-                    <Button onClick={handleEmailSettingsSave} disabled={loading}>
-                      {loading ? "Saving..." : "Save Email Settings"}
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-              
-              <Card className="bg-black border-white/10">
-                <CardHeader>
-                  <CardTitle>EmailJS Help</CardTitle>
-                  <CardDescription>
-                    Information about EmailJS integration
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    <div className="rounded-md bg-black/30 p-4 border border-white/10">
-                      <h3 className="font-medium mb-2">Getting Started</h3>
-                      <p className="text-sm text-white/70 mb-4">
-                        To use EmailJS, you need to create an account and set up a service and template.
-                      </p>
-                      <Button variant="outline" size="sm" asChild className="w-full">
-                        <a href="https://www.emailjs.com" target="_blank" rel="noopener noreferrer">
-                          <ExternalLink className="mr-2 h-4 w-4" />
-                          Visit EmailJS
-                        </a>
-                      </Button>
-                    </div>
-                    
-                    <div className="rounded-md bg-black/30 p-4 border border-white/10">
-                      <h3 className="font-medium mb-2">Tips</h3>
-                      <ul className="space-y-2 text-white/70 text-sm list-disc pl-5">
-                        <li>Test your form after configuration</li>
-                        <li>Check spam folder if emails aren't arriving</li>
-                        <li>Keep your API keys private</li>
-                        <li>Set up email templates with required variables</li>
-                      </ul>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+            <Card className="bg-black border-white/10">
+              <CardHeader>
+                <CardTitle>Contact and booking requests</CardTitle>
+                <CardDescription>
+                  EmailJS and Cloudflare Turnstile are configured on the server.
+                  Manage credentials in the hosting environment.
+                </CardDescription>
+              </CardHeader>
+            </Card>
           </TabsContent>
-          
+
           <TabsContent value="site">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <Card className="col-span-1 md:col-span-2 bg-black border-white/10">

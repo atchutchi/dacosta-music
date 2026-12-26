@@ -513,7 +513,7 @@ export default function ArtistPage() {
             {/* Right Column - Images */}
             <div className="grid grid-cols-2 gap-4">
               {[0, 1, 2, 3].map((index) => (
-                <div key={index} className="aspect-[3/4] overflow-hidden rounded-lg bg-white/5 relative">
+                <div key={index} data-stagger={index} className="aspect-[3/4] overflow-hidden rounded-lg bg-white/5 relative">
                   {!imageError[index] && artist.gallery[index] ? (
                     <Image
                       src={artist.gallery[index]}

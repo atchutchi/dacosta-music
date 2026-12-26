@@ -6,7 +6,7 @@ export default function RosterSection() {
   return (
     <section id="roster" aria-labelledby="roster-title" className="bg-black py-16 md:py-20">
       <div className="container mx-auto px-4">
-        <h2 id="roster-title" className="mb-8 text-center text-3xl font-bold md:mb-12 md:text-4xl">
+        <h2 data-reveal id="roster-title" className="mb-8 text-center text-3xl font-bold md:mb-12 md:text-4xl">
           Artist Roster
         </h2>
         <ArtistGrid />

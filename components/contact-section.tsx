@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect } from "react"
 import { Mail, Instagram, Youtube, Facebook } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -11,13 +11,18 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { motion } from "framer-motion"
 import { useSearchParams } from 'next/navigation'
 import { BOOKING_OPTIONS, getContactContext } from '@/lib/contact-context'
-import emailjs from '@emailjs/browser'
-import { logger } from '@/lib/logger'
+import ContactCheck from "@/components/contact-check"
+import { readBrowserCsrfToken, withCsrfHeaders } from "@/lib/fetch-with-csrf"
 
-export default function ContactSection() {
+export default function ContactSection({ sitekey, nonce, preview }: {
+  sitekey: string
+  nonce: string
+  preview: boolean
+}) {
+  const [token, setToken] = useState("")
+  const [attempt, setAttempt] = useState(0)
   const searchParams = useSearchParams()
   const contactQuery = searchParams.toString()
-  const formRef = useRef<HTMLFormElement>(null)
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -32,15 +37,6 @@ export default function ContactSection() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [errors, setErrors] = useState<{ [key: string]: string }>({})
-
-  // Log de depuração para as variáveis de ambiente no cliente (apenas em desenvolvimento)
-  useEffect(() => {
-    logger.debug("EmailJS Environment Variables:", {
-      serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
-      templateId: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
-      publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ? "Definido" : "Não definido",
-    });
-  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
@@ -130,84 +126,35 @@ export default function ContactSection() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
-    // Verificação explícita para o formRef
-    if (!formRef.current) {
-      console.error("Form reference is null");
-      setErrors({ form: "An error occurred with the form. Please refresh the page." });
-      return;
-    }
-
-    if (!validateForm()) {
-      return;
-    }
-
+    if (isSubmitting || !validateForm() || !token) return
     setIsSubmitting(true)
-
-    // Verificar se as variáveis de ambiente estão definidas
-    if (!process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ||
-        !process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ||
-        !process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY) {
-      console.error("EmailJS environment variables are not properly set");
-      setErrors({
-        form: "Configuration error. Please contact the administrator."
-      });
-      setIsSubmitting(false);
-      return;
-    }
-
     try {
-      logger.log("Enviando formulário com EmailJS...");
-
-      // Log do conteúdo do formulário
-      const formData = new FormData(formRef.current);
-      logger.debug("Form data:", Object.fromEntries(formData.entries()));
-
-      // Send email directly using EmailJS on the client side
-      const result = await emailjs.sendForm(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
-        formRef.current,
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
-      )
-
-      logger.log("EmailJS result:", result);
-
-      if (result.status === 200) {
-        // Show success message
-        setIsSubmitted(true)
-        setFormData({ name: "", email: "", title: "", message: "", selectedArtists: [] })
-      } else {
-        logger.error("EmailJS returned non-200 status:", result);
-        throw new Error(`Failed to send email: Status ${result.status} - ${result.text}`)
+      if (!readBrowserCsrfToken()) await fetch("/api/csrf", { credentials: "same-origin" })
+      const response = await fetch("/api/contact", withCsrfHeaders({
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, token }),
+      }))
+      if (response.status === 429) {
+        setErrors({ form: "Please wait a minute before trying again." })
+        return
       }
-    } catch (error: any) {
-      logger.error("Error submitting form:", error);
-
-      // Verificar especificamente o erro de reCAPTCHA
-      if (error.text && error.text.includes("g-recaptcha-response")) {
-        logger.error("reCAPTCHA error detected - You need to disable reCAPTCHA in EmailJS dashboard");
-        setErrors({
-          form: "Error: reCAPTCHA validation failed. Please contact the administrator to disable reCAPTCHA in the EmailJS dashboard."
-        });
-      } else if (error.text) {
-        logger.error("EmailJS error details:", error.text);
-        setErrors({
-          form: `Error: ${error.text}`
-        });
-      } else {
-        setErrors({
-          form: error instanceof Error
-            ? `Error: ${error.message}`
-            : "An error occurred while submitting the form. Please try again."
-        });
-      }
+      if (!response.ok) throw new Error()
+      const result = await response.json()
+      if (preview ? result.preview !== true : result.success !== true) throw new Error()
+      setIsSubmitted(true)
+      setFormData({ name: "", email: "", title: "", message: "", selectedArtists: [] })
+    } catch {
+      setErrors({ form: "We couldn't confirm delivery. Try again or email bookings@dacosta-music.com." })
     } finally {
+      setToken("")
+      setAttempt(n => n + 1)
       setIsSubmitting(false)
     }
   }
 
   return (
-    <section id="contact" className="py-20 bg-black">
+    <section data-reveal id="contact" className="py-20 bg-black">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <motion.h2
@@ -337,18 +284,18 @@ export default function ContactSection() {
                     <path d="M20 6l-11 11l-5 -5"></path>
                   </svg>
                 </div>
-                <h4 className="text-xl font-bold mb-2">Message Sent Successfully!</h4>
+                <h4 className="text-xl font-bold mb-2">{preview ? "Verification passed" : "Message Sent Successfully!"}</h4>
                 <p className="text-white/80 mb-6">
-                  Thank you for reaching out to us. We'll get back to you as soon as possible.
+                  {preview ? "Local preview. No email was sent." : "Thank you for reaching out to us. We'll get back to you as soon as possible."}
                 </p>
                 <Button onClick={() => setIsSubmitted(false)} className="bg-white text-black hover:bg-white/90">
                   Send Another Message
                 </Button>
               </motion.div>
             ) : (
-              <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-6">
                 {errors.form && (
-                  <div className="bg-red-900/50 border border-red-500 text-red-100 px-4 py-3 rounded-md">
+                  <div role="alert" className="bg-red-900/50 border border-red-500 text-red-100 px-4 py-3 rounded-md">
                     {errors.form}
                   </div>
                 )}
@@ -360,6 +307,7 @@ export default function ContactSection() {
                   <Input
                     id="name"
                     name="name"
+                    maxLength={120}
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="Your name"
@@ -374,6 +322,7 @@ export default function ContactSection() {
                   <Input
                     id="email"
                     name="email"
+                    maxLength={254}
                     type="email"
                     value={formData.email}
                     onChange={handleChange}
@@ -429,6 +378,7 @@ export default function ContactSection() {
                   <Textarea
                     id="message"
                     name="message"
+                    maxLength={5000}
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Your message"
@@ -436,7 +386,9 @@ export default function ContactSection() {
                   />
                   {errors.message && <p className="mt-1 text-sm text-red-500">{errors.message}</p>}
                 </div>
-                <Button type="submit" className="w-full bg-white text-black hover:bg-white/90" disabled={isSubmitting}>
+                <ContactCheck key={attempt} sitekey={sitekey} nonce={nonce} onToken={setToken} />
+                {preview && <p className="text-sm text-white/75">Local preview. This form will verify your request without sending email.</p>}
+                <Button type="submit" className="w-full bg-white text-black hover:bg-white/90" disabled={isSubmitting || !token}>
                   {isSubmitting ? (
                     <>
                       <svg

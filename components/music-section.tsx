@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 
 export default function MusicSection() {
   return (
-    <section id="music" className="py-20 bg-black">
+    <section data-reveal id="music" className="py-20 bg-black">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <motion.h2

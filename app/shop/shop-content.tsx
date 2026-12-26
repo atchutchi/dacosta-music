@@ -547,7 +547,7 @@ export default function ShopPage() {
           </motion.div>
         </div>
 
-        <div className="mt-16 text-center">
+        <div data-reveal className="mt-16 text-center">
           <h2 className="text-2xl font-bold mb-6">Looking for something specific?</h2>
           <p className="text-white/80 max-w-2xl mx-auto mb-8">
             Contact us for custom merchandise, bulk orders, or special requests.

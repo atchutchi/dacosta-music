@@ -41,7 +41,7 @@ The agency currently represents **4 artists**:
 
 ### Public Pages
 
-- **Home** — Hero video, about section, artist roster grid (4 columns on desktop), music player, contact form
+- **Home** — Interactive stage lighting, about section, artist roster grid (4 columns on desktop), music player, contact form
 - **Artists** — Listing page with responsive grid + individual profile pages with full bio, gallery, stats, social links and live sets
 - **Blog** — Full blog system with categories and rich formatting
 - **Events** — Interactive calendar, show listings, ticket links
@@ -54,7 +54,7 @@ The agency currently represents **4 artists**:
 - **Authentication** — Supabase Auth with protected admin area
 - **Admin Dashboard** — Event management, media uploads, shop/order management, site settings
 - **Media Storage** — Supabase Storage with organised buckets (images, artists, events, videos)
-- **Contact Form** — EmailJS integration with artist booking checkboxes, subject selection, validation
+- **Contact Form** — Server-side EmailJS delivery with artist selection and Cloudflare Turnstile verification
 - **Security** — CSRF double-submit tokens, CSP nonce headers, rate limiting, Zod API validation, RLS policies, SVG sanitisation
 - **SEO & Performance** — Dynamic sitemap, optimised meta tags, WebP/SVG images, lazy loading, PWA manifest
 - **Responsive Design** — Mobile-first with Framer Motion animations and shadcn/ui components
@@ -257,10 +257,14 @@ SUPABASE_JWT_SECRET=
 # CSRF Protection
 CSRF_SECRET=                          # Random string, min 32 chars
 
-# EmailJS (contact form)
-NEXT_PUBLIC_EMAILJS_SERVICE_ID=
-NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=
-NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=
+# Contact and bookings, server environment
+EMAILJS_SERVICE_ID=
+EMAILJS_TEMPLATE_ID=
+EMAILJS_PUBLIC_KEY=
+EMAILJS_PRIVATE_KEY=
+TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET=
+TURNSTILE_HOSTNAMES=www.dacosta-music.com,dacosta-music.com
 
 # Stripe (payments)
 STRIPE_SECRET_KEY=
@@ -279,6 +283,14 @@ CONTACT_EMAIL=
 ```
 
 > **Security:** Never commit `.env.local` or files containing credentials. Ensure all env files are in `.gitignore`.
+
+## Contact and bookings
+
+The browser submits to `/api/contact`. The server validates the fields, the Turnstile action `contact` and the hostname before sending the existing template through EmailJS. Keep all credentials in the hosting environment. Verify server-side EmailJS requests are enabled and the template sends only to the agency. Review the old browser-based configuration before switching traffic.
+
+For local verification only, set `DC_CONTACT_PREVIEW=1` and `VERCEL=0` in the local process and open the site on 127.0.0.1 or localhost. This uses the [official Cloudflare test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) and returns before delivery. No messages are sent. Never set the preview flag on a deployment.
+
+Before publishing, configure both Turnstile keys and the allowed hostnames. The production form blocks delivery without a valid configuration and displays a contact email. Test a real submission and confirm that a reused token is rejected. The endpoint limits requests to four per minute per IP. For shared limits across server instances, configure UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN.
 
 ## Security
 

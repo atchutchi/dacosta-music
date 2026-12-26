@@ -17,7 +17,7 @@ function randomNonce(): string {
 
 function applySecurityHeadersBase(response: NextResponse) {
   response.headers.set("X-DNS-Prefetch-Control", "on")
-  response.headers.set("X-XSS-Protection", "1; mode=block")
+  response.headers.set("X-XSS-Protection", "0")
   response.headers.set("X-Content-Type-Options", "nosniff")
   response.headers.set("X-Frame-Options", "SAMEORIGIN")
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin")
@@ -28,7 +28,7 @@ function applySecurityHeadersBase(response: NextResponse) {
 }
 
 function isPublicApiGet(request: NextRequest): boolean {
-  if (request.method.toUpperCase() !== "GET") return false
+  if (request.headers.has("authorization") || request.method.toUpperCase() !== "GET") return false
   if (request.cookies.getAll().some(cookie => cookie.name.startsWith('sb-'))) return false
   const path = request.nextUrl.pathname
   if (path === "/api/products") return !['all','false'].includes(request.nextUrl.searchParams.get('active') ?? '')
@@ -66,18 +66,17 @@ export async function middleware(request: NextRequest) {
   const { protocol, host, pathname, search } = request.nextUrl
 
   if (pathname.startsWith("/api/")) {
-    const { success } = await checkApiRateLimit(request)
-    if (!success) {
-      return NextResponse.json(
-        { error: "Too many requests" },
-        { status: 429, headers: { "Retry-After": "60" } }
-      )
+    const reject = (status: number, error: string) => {
+      const response = NextResponse.json({ error }, { status })
+      applyApiSecurityHeaders(response, request)
+      response.headers.set("Cache-Control", "private, no-store")
+      if (status === 429) response.headers.set("Retry-After", "60")
+      return response
     }
+    const { success } = await checkApiRateLimit(request)
+    if (!success) return reject(429, "Too many requests")
     if (!shouldSkipApiCsrf(pathname) && !verifyApiDoubleSubmitCsrf(request)) {
-      return NextResponse.json(
-        { error: "Invalid CSRF token" },
-        { status: 403 }
-      )
+      return reject(403, "Invalid CSRF token")
     }
     const res = NextResponse.next()
     applyApiSecurityHeaders(res, request)
@@ -103,6 +102,7 @@ export async function middleware(request: NextRequest) {
     "https://open.spotify.com",
     "https://www.google.com",
     "https://www.gstatic.com",
+    "https://challenges.cloudflare.com",
     "https://connect.facebook.net",
   ].join(" ")
 
@@ -128,10 +128,11 @@ export async function middleware(request: NextRequest) {
     "font-src 'self' https://fonts.gstatic.com",
     "media-src 'self' blob: data: https://www.youtube.com https://www.youtube-nocookie.com https://open.spotify.com https://*.spotify.com",
     "object-src 'none'",
-    "base-uri 'self'",
+    "base-uri 'none'",
+    "script-src-attr 'none'",
     "form-action 'self'",
     "frame-ancestors 'self'",
-    "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://widget.bandsintown.com https://open.spotify.com https://*.spotify.com https://spotify.com",
+    "frame-src 'self' https://challenges.cloudflare.com https://www.youtube.com https://www.youtube-nocookie.com https://widget.bandsintown.com https://open.spotify.com https://*.spotify.com https://spotify.com",
     `connect-src ${connectSrc}`,
     "worker-src 'self'",
     "manifest-src 'self'",

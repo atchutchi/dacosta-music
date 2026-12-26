@@ -3,6 +3,7 @@ import { Ratelimit } from "@upstash/ratelimit"
 import { Redis } from "@upstash/redis"
 
 type RateBucket =
+  | "contact"
   | "emails"
   | "checkout"
   | "webhooks"
@@ -11,6 +12,7 @@ type RateBucket =
   | "default"
 
 function resolveBucket(pathname: string, method: string): RateBucket {
+  if (pathname === "/api/contact") return "contact"
   if (pathname.startsWith("/api/emails/")) return "emails"
   if (pathname.startsWith("/api/checkout/")) return "checkout"
   if (pathname.startsWith("/api/webhooks/")) return "webhooks"
@@ -22,6 +24,8 @@ function resolveBucket(pathname: string, method: string): RateBucket {
 
 function maxForBucket(bucket: RateBucket): number {
   switch (bucket) {
+    case "contact":
+      return 4
     case "emails":
       return 5
     case "checkout":

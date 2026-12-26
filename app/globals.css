@@ -297,3 +297,61 @@
     @apply active:scale-95 transition-transform duration-150;
   }
 }
+.dc-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  background: rgb(0 0 0 / 28%);
+  border: 1px solid rgb(255 255 255 / 28%);
+}
+.dc-toggle:hover { background: rgb(255 255 255 / 14%); }
+.dc-light, .dc-pointer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.dc-light { z-index: 15; width: 100%; height: 100%; }
+.dc-pointer {
+  z-index: 10000;
+  width: 0;
+  height: 0;
+  mix-blend-mode: difference;
+}
+.dc-pointer span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #fff;
+  translate: -50% -50%;
+  transition: width 180ms ease, height 180ms ease, background 180ms ease;
+}
+.dc-pointer span::before {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: inherit;
+  background: #fff;
+}
+.dc-pointer svg { opacity: 0; color: black; transition: opacity 140ms ease; }
+.dc-pointer[data-mode="link"] span {
+  width: 44px;
+  height: 44px;
+  box-shadow: inset 0 0 0 3px #000, inset 0 0 0 4px #fff;
+}
+.dc-pointer[data-mode="profile"] span { width: 54px; height: 54px; background: white; }
+.dc-pointer[data-mode="profile"] span::before { display: none; }
+.dc-pointer[data-mode="profile"] svg { opacity: 1; }
+@media (any-pointer: fine) and (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  html[data-dc-pointer], html[data-dc-pointer] body, html[data-dc-pointer] body * { cursor: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}

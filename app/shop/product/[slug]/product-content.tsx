@@ -189,7 +189,7 @@ export default function ProductDetailPage() {
 
             {/* Thumbnails */}
             {product.image_urls && product.image_urls.length > 1 && (
-              <div className="grid grid-cols-4 gap-4">
+              <div data-reveal className="grid grid-cols-4 gap-4">
                 {product.image_urls.map((url, index) => (
                   <button
                     key={index}

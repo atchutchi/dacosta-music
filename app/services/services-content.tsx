@@ -93,7 +93,7 @@ export default function ServicesPage() {
         <motion.div
           variants={containerVariants}
           initial="hidden"
-          animate="visible"
+          whileInView="visible" viewport={{ once: true }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16"
         >
           {services.map((service, index) => (
@@ -110,7 +110,7 @@ export default function ServicesPage() {
           ))}
         </motion.div>
 
-        <div className="bg-white/5 rounded-lg p-8 text-center">
+        <div data-reveal className="bg-white/5 rounded-lg p-8 text-center">
           <h2 className="text-2xl font-bold mb-4">Ready to Elevate Your Experience?</h2>
           <p className="text-white/80 max-w-2xl mx-auto mb-6">
             Contact our team to discuss how our services can benefit your project or event.

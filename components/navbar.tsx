@@ -6,6 +6,7 @@ import Image from "next/image"
 import { Menu, ShoppingCart } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle, SheetDescription } from "@/components/ui/sheet"
+import SiteMotion from "@/components/site-motion"
 import { motion } from "framer-motion"
 
 export default function Navbar() {
@@ -94,6 +95,7 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center space-x-4">
+          <SiteMotion />
           {/* Cart Icon with Counter */}
           <Button asChild variant="ghost" size="icon" className="relative hidden md:inline-flex">
             <Link href="/shop/cart" aria-label={`Shopping cart, ${cartCount} items`}>
