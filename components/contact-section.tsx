@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { motion } from "framer-motion"
 import { useSearchParams } from 'next/navigation'
-import { BOOKING_OPTIONS, getContactContext } from '@/lib/contact-context'
+import { BOOKING_OPTIONS, CONTACT_INBOX, getContactContext } from '@/lib/contact-context'
 import ContactCheck from "@/components/contact-check"
 import { readBrowserCsrfToken, withCsrfHeaders } from "@/lib/fetch-with-csrf"
 
@@ -145,7 +145,7 @@ export default function ContactSection({ sitekey, nonce, preview }: {
       setIsSubmitted(true)
       setFormData({ name: "", email: "", title: "", message: "", selectedArtists: [] })
     } catch {
-      setErrors({ form: "We couldn't confirm delivery. Try again or email bookings@dacosta-music.com." })
+      setErrors({ form: `We couldn't confirm delivery. Try again or email ${CONTACT_INBOX}.` })
     } finally {
       setToken("")
       setAttempt(n => n + 1)
@@ -184,8 +184,8 @@ export default function ContactSection({ sitekey, nonce, preview }: {
                 <Mail className="h-6 w-6 mr-4 text-white/60" />
                 <div>
                   <p className="font-medium">Email Us</p>
-                  <a href="mailto:bookings@dacosta-music.com" className="text-white/80 hover:text-white">
-                    bookings@dacosta-music.com
+                  <a href={`mailto:${CONTACT_INBOX}`} className="text-white/80 hover:text-white">
+                    {CONTACT_INBOX}
                   </a>
                 </div>
               </div>

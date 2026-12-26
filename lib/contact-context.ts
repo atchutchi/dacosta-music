@@ -1,5 +1,7 @@
 import { roster } from './artist-roster.ts'
 
+export const CONTACT_INBOX = 'socials@dacosta-music.com'
+
 export const BOOKING_OPTIONS: Readonly<Record<string, string>> = {
   b2b: 'B2B',
   ...Object.fromEntries(roster.map(artist => [artist.id, artist.name])),

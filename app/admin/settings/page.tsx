@@ -304,7 +304,7 @@ export default function AdminSettingsPage() {
               <CardHeader>
                 <CardTitle>Contact and booking requests</CardTitle>
                 <CardDescription>
-                  EmailJS and Cloudflare Turnstile are configured on the server.
+                  Resend and Cloudflare Turnstile are configured on the server.
                   Manage credentials in the hosting environment.
                 </CardDescription>
               </CardHeader>

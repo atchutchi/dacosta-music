@@ -1,4 +1,13 @@
-import { contactConfig, contactSchema, verifyContactToken } from "@/lib/contact-security"
+import { Resend } from "resend"
+import { CONTACT_INBOX } from "../../../lib/contact-context.ts"
+import { contactConfig, contactSchema, verifyContactToken } from "../../../lib/contact-security.ts"
+
+const subjects = {
+  booking: "Artist booking",
+  press: "Press inquiry",
+  collaboration: "Collaboration",
+  other: "General inquiry",
+}
 
 function fail(status: number) {
   return Response.json({ success: false }, { status })
@@ -36,27 +45,33 @@ export async function POST(request: Request) {
   if (!(await verifyContactToken(token, config))) return fail(403)
   if (config.preview) return Response.json({ preview: true })
 
-  const credentials = {
-    service_id: process.env.EMAILJS_SERVICE_ID,
-    template_id: process.env.EMAILJS_TEMPLATE_ID,
-    user_id: process.env.EMAILJS_PUBLIC_KEY,
-    accessToken: process.env.EMAILJS_PRIVATE_KEY,
-  }
-  if (Object.values(credentials).some(value => !value?.trim())) return fail(503)
+  const apiKey = process.env.RESEND_API_KEY?.trim()
+  if (!apiKey) return fail(503)
+
+  const artists = selectedArtists.join(", ")
+  const subject = subjects[title] + (artists ? " | " + artists : "")
   try {
-    const delivery = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        ...credentials,
-        template_params: { name, email, title, message, artists: selectedArtists.join(", ") },
-      }),
-      signal: AbortSignal.timeout(12000),
-      cache: "no-store",
-    })
-    if (!delivery.ok) return fail(502)
+    const { data, error } = await new Resend(apiKey).emails.send({
+      from: "Da Costa Music <bookings@dacosta-music.com>",
+      to: [CONTACT_INBOX],
+      replyTo: email,
+      subject: "[Da Costa Music] " + subject,
+      text: [
+        "Name: " + name,
+        "Email: " + email,
+        "Subject: " + subjects[title],
+        ...(artists ? ["Artists: " + artists] : []),
+        "",
+        message,
+      ].join("\n"),
+    }, { signal: AbortSignal.timeout(12000) })
+    if (error || !data?.id) {
+      console.error("Resend contact failure", error?.name ?? "missing_id")
+      return fail(502)
+    }
     return Response.json({ success: true })
   } catch {
+    console.error("Resend contact request failed")
     return fail(502)
   }
 }

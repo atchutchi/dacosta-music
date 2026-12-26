@@ -2,6 +2,7 @@
 
 import Script from "next/script"
 import { useEffect, useRef, useState } from "react"
+import { CONTACT_INBOX } from "@/lib/contact-context"
 
 type Turnstile = {
   render: (node: HTMLElement, options: Record<string, unknown>) => string
@@ -56,7 +57,7 @@ export default function ContactCheck({ sitekey, nonce, onToken }: {
     />}
     <div ref={box} />
     {(!sitekey || failed) && <p role="alert" className="text-sm text-white/80">
-      Verification is unavailable. Please email <a className="underline" href="mailto:bookings@dacosta-music.com">bookings@dacosta-music.com</a>.
+      Verification is unavailable. Please email <a className="underline" href={`mailto:${CONTACT_INBOX}`}>{CONTACT_INBOX}</a>.
     </p>}
   </>
 }

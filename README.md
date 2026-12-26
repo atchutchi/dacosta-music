@@ -54,7 +54,7 @@ The agency currently represents **4 artists**:
 - **Authentication** — Supabase Auth with protected admin area
 - **Admin Dashboard** — Event management, media uploads, shop/order management, site settings
 - **Media Storage** — Supabase Storage with organised buckets (images, artists, events, videos)
-- **Contact Form** — Server-side EmailJS delivery with artist selection and Cloudflare Turnstile verification
+- **Contact Form** uses Resend for server-side delivery with artist selection and Cloudflare Turnstile verification.
 - **Security** — CSRF double-submit tokens, CSP nonce headers, rate limiting, Zod API validation, RLS policies, SVG sanitisation
 - **SEO & Performance** — Dynamic sitemap, optimised meta tags, WebP/SVG images, lazy loading, PWA manifest
 - **Responsive Design** — Mobile-first with Framer Motion animations and shadcn/ui components
@@ -68,7 +68,7 @@ The agency currently represents **4 artists**:
 | **Backend** | Next.js API Routes, Server Components, Server Actions |
 | **Database** | Supabase (PostgreSQL), Supabase Auth, Supabase Storage |
 | **Payments** | Stripe, PayPal |
-| **Email** | EmailJS (contact form) |
+| **Email** | Resend (contact form and shop) |
 | **Icons** | Lucide React |
 | **Deployment** | Vercel |
 
@@ -258,10 +258,7 @@ SUPABASE_JWT_SECRET=
 CSRF_SECRET=                          # Random string, min 32 chars
 
 # Contact and bookings, server environment
-EMAILJS_SERVICE_ID=
-EMAILJS_TEMPLATE_ID=
-EMAILJS_PUBLIC_KEY=
-EMAILJS_PRIVATE_KEY=
+RESEND_API_KEY=
 TURNSTILE_SITE_KEY=
 TURNSTILE_SECRET=
 TURNSTILE_HOSTNAMES=www.dacosta-music.com,dacosta-music.com
@@ -286,7 +283,7 @@ CONTACT_EMAIL=
 
 ## Contact and bookings
 
-The browser submits to `/api/contact`. The server validates the fields, the Turnstile action `contact` and the hostname before sending the existing template through EmailJS. Keep all credentials in the hosting environment. Verify server-side EmailJS requests are enabled and the template sends only to the agency. Review the old browser-based configuration before switching traffic.
+The browser submits to `/api/contact`. The server validates the fields, the Turnstile action `contact` and the hostname before sending a plain text email through Resend. All four subjects go exclusively to `socials@dacosta-music.com`. The sender is `bookings@dacosta-music.com` on the verified domain. Reply-To is the visitor's validated address. Store the API key on the server. Shop notifications have separate routing.
 
 For local verification only, set `DC_CONTACT_PREVIEW=1` and `VERCEL=0` in the local process and open the site on 127.0.0.1 or localhost. This uses the [official Cloudflare test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) and returns before delivery. No messages are sent. Never set the preview flag on a deployment.
 
